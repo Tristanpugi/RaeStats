@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rae Spordikool - Registreerimine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --yellow-500: #ffd33d;
+      --yellow-400: #ffe265;
+      --yellow-300: #ffec8d;
+      --black-950: #0b0b0d;
+      --black-900: #131316;
+      --black-800: #1f2024;
+      --slate-200: #d2d5df;
+      --surface: #16171b;
+      --surface-2: #1f2127;
+      --ink: #f7f8fb;
+      --muted: #b4b8c4;
+      --danger: #ff5d4d;
+      --radius: 16px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at -5% -20%, rgba(255, 211, 61, 0.34), transparent 42%),
+        radial-gradient(circle at 105% 8%, rgba(255, 226, 101, 0.24), transparent 35%),
+        repeating-linear-gradient(-34deg, rgba(255, 211, 61, 0.04) 0, rgba(255, 211, 61, 0.04) 12px, transparent 12px, transparent 28px),
+        linear-gradient(180deg, #0b0b0d 0%, #111216 100%);
+      min-height: 100%;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 0.85rem 2.5rem;
+    }
+
+    .hero {
+      background:
+        linear-gradient(130deg, #15161a 0%, #0f1013 62%),
+        radial-gradient(circle at 100% 0, rgba(255, 211, 61, 0.15), transparent 40%);
+      color: var(--ink);
+      border: 1px solid rgba(255, 211, 61, 0.24);
+      border-radius: 22px;
+      padding: 1.1rem 1rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 500ms ease;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -70% auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 211, 61, 0.35), transparent 62%);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(145deg, transparent 0, transparent 16px, rgba(255, 211, 61, 0.055) 16px, rgba(255, 211, 61, 0.055) 24px);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      margin: 0.4rem 0 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tabs {
+      margin-top: 0.9rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 0.76rem 0.7rem;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      background: #23252b;
+      color: var(--slate-200);
+      border: 1px solid #2c2e36;
+      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
+      transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(120deg, var(--yellow-500), var(--yellow-400));
+      color: var(--black-950);
+      transform: translateY(-1px);
+      border-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .view {
+      display: none;
+      margin-top: 1rem;
+      gap: 0.85rem;
+      animation: fadeUp 280ms ease;
+    }
+
+    .view.active {
+      display: grid;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border-radius: var(--radius);
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #2c2f37;
+    }
+
+    .card h2 {
+      font-size: 1.03rem;
+      margin: 0 0 0.8rem;
+      color: var(--yellow-400);
+      letter-spacing: 0.01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 0.58rem;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 0.25rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #353844;
+      background: #0f1014;
+      color: var(--ink);
+      padding: 0.72rem 0.72rem;
+      font-size: 0.98rem;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(255, 211, 61, 0.28);
+      border-color: var(--yellow-400);
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      background: linear-gradient(120deg, var(--yellow-500), var(--yellow-400));
+      color: var(--black-950);
+      transition: filter 140ms ease, transform 120ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      filter: brightness(1.05);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-muted {
+      background: #2a2d35;
+      color: var(--ink);
+      border: 1px solid #373b47;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #101114;
+    }
+
+    .stack {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .meta {
+      font-family: "DM Mono", monospace;
+      font-size: 0.8rem;
+      color: #ffec8d;
+      background: rgba(255, 211, 61, 0.12);
+      border: 1px solid rgba(255, 211, 61, 0.25);
+      border-radius: 999px;
+      padding: 0.26rem 0.56rem;
+      display: inline-block;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .list li {
+      margin: 0.26rem 0;
+      font-size: 0.95rem;
+    }
+
+    .event-card {
+      border: 1px solid #2f323d;
+      border-radius: 14px;
+      padding: 0.72rem;
+      background: linear-gradient(180deg, #14161c 0%, #1a1d25 100%);
+    }
+
+    .event-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .event-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .event-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-family: "DM Mono", monospace;
+    }
+
+    .event-actions {
+      margin-top: 0.55rem;
+      display: grid;
+      gap: 0.42rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .event-actions button {
+      padding: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .stat-box {
+      border-radius: 12px;
+      padding: 0.62rem;
+      background: #171921;
+      border: 1px solid #323642;
+      text-align: center;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .stat-value {
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-top: 0.18rem;
+    }
+
+    .breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      margin-top: 0.6rem;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      font-family: "DM Mono", monospace;
+      border-radius: 999px;
+      padding: 0.25rem 0.53rem;
+      border: 1px solid #353a47;
+      background: #171920;
+      color: #f4f6fb;
+    }
+
+    .lock-grid {
+      display: grid;
+      gap: 0.56rem;
+      max-width: 400px;
+    }
+
+    .empty {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0.2rem 0;
+    }
+
+    .notice {
+      min-height: 1.3rem;
+      font-size: 0.87rem;
+      color: #ffe265;
+      font-weight: 700;
+    }
+
+    .notice.error {
+      color: var(--danger);
+    }
+
+    @media (min-width: 720px) {
+      .wrap {
+        padding: 1.5rem 1.2rem 3.2rem;
+      }
+
+      .hero {
+        padding: 1.4rem 1.35rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .view {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card.wide {
+        grid-column: 1 / -1;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>⚽ Rae Spordikool</h1>
+      <p>Jalgpalli treeningu ja võistluste registreerimine</p>
+      <div class="tabs" role="tablist" aria-label="Vaadete valik">
+        <button id="tabPlayer" class="tab-btn active" role="tab" aria-selected="true" aria-controls="playerView">Mängija vaade</button>
+        <button id="tabCoach" class="tab-btn" role="tab" aria-selected="false" aria-controls="coachView">Treeneri vaade</button>
+      </div>
+    </header>
+
+    <section id="playerView" class="view active" aria-labelledby="tabPlayer">
+      <article class="card">
+        <h2>Treeningu registreerimine</h2>
+        <form id="trainingForm" class="stack" autocomplete="off">
+          <div>
+            <label for="trainingName">Mängija nimi</label>
+            <input id="trainingName" maxlength="40" placeholder="Nt Markus Tamm" required />
+          </div>
+          <div>
+            <label for="trainingPosition">Positsioon</label>
+            <select id="trainingPosition" required>
+              <option value="GK">GK - väravavaht</option>
+              <option value="DEF">DEF - kaitsja</option>
+              <option value="MID">MID - poolkaitsja</option>
+              <option value="FWD">FWD - ründaja</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Registreeri treeningule</button>
+        </form>
+        <p id="trainingNotice" class="notice" aria-live="polite"></p>
+        <div id="trainingPreview" class="stack"></div>
+      </article>
+
+      <article class="card wide">
+        <h2>Võistlused ja mängud</h2>
+        <div class="stack">
+          <div>
+            <label for="eventPlayerName">Sinu nimi võistlustele</label>
+            <input id="eventPlayerName" maxlength="40" placeholder="Sisesta nimi enne registreerimist" />
+          </div>
+          <p id="eventNotice" class="notice" aria-live="polite"></p>
+          <div id="playerEvents" class="stack"></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="coachView" class="view" aria-labelledby="tabCoach">
+      <article class="card wide" id="coachLock">
+        <h2>Treeneri ligipääs</h2>
+        <div class="lock-grid">
+          <p class="empty">Treeneri vaate avamiseks sisesta PIN-kood.</p>
+          <div>
+            <label for="coachPin">PIN</label>
+            <input id="coachPin" type="password" inputmode="numeric" maxlength="4" placeholder="1234" />
+          </div>
+          <button id="unlockCoachBtn" class="btn" type="button">Ava treeneri vaade</button>
+          <p id="pinNotice" class="notice" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <div id="coachContent" class="view active" style="display: none; margin-top: 0; grid-template-columns: 1fr;">
+        <article class="card">
+          <h2>Treeningu seis</h2>
+          <div class="stats">
+            <div class="stat-box">
+              <div class="stat-label">Mängijaid kokku</div>
+              <div id="headcount" class="stat-value">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Positsioone</div>
+              <div id="positionTypes" class="stat-value">0</div>
+            </div>
+          </div>
+          <div id="positionBreakdown" class="breakdown"></div>
+          <div id="squadList" class="stack" style="margin-top: 0.65rem;"></div>
+          <button id="clearTrainingBtn" class="btn btn-danger" style="margin-top: 0.7rem;" type="button">Tühjenda treeningu registreerimised</button>
+        </article>
+
+        <article class="card">
+          <h2>Lisa võistlus</h2>
+          <form id="eventForm" class="grid-2" autocomplete="off">
+            <div>
+              <label for="eventName">Võistluse nimi</label>
+              <input id="eventName" maxlength="60" placeholder="Nt Kevadturniir U17" required />
+            </div>
+            <div>
+              <label for="eventDate">Kuupäev</label>
+              <input id="eventDate" type="date" required />
+            </div>
+            <div class="wide-field" style="grid-column: 1 / -1;">
+              <label for="eventLocation">Asukoht</label>
+              <input id="eventLocation" maxlength="70" placeholder="Nt Rae spordikeskus" required />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button class="btn" type="submit">Lisada võistlus</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Võistluste osalejad</h2>
+          <div id="coachEvents" class="stack"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const TRAINING_KEY = "rae_spordikool_training";
+      const EVENTS_KEY = "rae_spordikool_events";
+      const COACH_UNLOCK_KEY = "rae_spordikool_coach_unlocked";
+      const COACH_PIN = "1234";
+      const POSITIONS = ["GK", "DEF", "MID", "FWD"];
+
+      const trainingForm = document.getElementById("trainingForm");
+      const trainingNameInput = document.getElementById("trainingName");
+      const trainingPositionInput = document.getElementById("trainingPosition");
+      const trainingNotice = document.getElementById("trainingNotice");
+      const trainingPreview = document.getElementById("trainingPreview");
+
+      const eventPlayerNameInput = document.getElementById("eventPlayerName");
+      const eventNotice = document.getElementById("eventNotice");
+      const playerEvents = document.getElementById("playerEvents");
+
+      const tabPlayer = document.getElementById("tabPlayer");
+      const tabCoach = document.getElementById("tabCoach");
+      const playerView = document.getElementById("playerView");
+      const coachView = document.getElementById("coachView");
+
+      const coachLock = document.getElementById("coachLock");
+      const coachContent = document.getElementById("coachContent");
+      const coachPin = document.getElementById("coachPin");
+      const unlockCoachBtn = document.getElementById("unlockCoachBtn");
+      const pinNotice = document.getElementById("pinNotice");
+
+      const headcountEl = document.getElementById("headcount");
+      const positionTypesEl = document.getElementById("positionTypes");
+      const positionBreakdownEl = document.getElementById("positionBreakdown");
+      const squadListEl = document.getElementById("squadList");
+      const clearTrainingBtn = document.getElementById("clearTrainingBtn");
+
+      const eventForm = document.getElementById("eventForm");
+      const eventNameInput = document.getElementById("eventName");
+      const eventDateInput = document.getElementById("eventDate");
+      const eventLocationInput = document.getElementById("eventLocation");
+      const coachEvents = document.getElementById("coachEvents");
+
+      let training = loadJson(TRAINING_KEY, []);
+      let events = loadJson(EVENTS_KEY, []);
+      let coachUnlocked = sessionStorage.getItem(COACH_UNLOCK_KEY) === "true";
+
+      safeHydrateData();
+      bindEvents();
+      renderAll();
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(TRAINING_KEY, JSON.stringify(training));
+        localStorage.setItem(EVENTS_KEY, JSON.stringify(events));
+      }
+
+      function safeHydrateData() {
+        training = training
+          .filter((item) => item && typeof item.name === "string" && POSITIONS.includes(item.position))
+          .map((item) => ({
+            id: item.id || cryptoRandomId(),
+            name: cleanName(item.name),
+            nameKey: normalizeName(item.name),
+            position: item.position,
+            createdAt: item.createdAt || Date.now()
+          }));
+
+        events = events
+          .filter((event) => event && typeof event.name === "string")
+          .map((event) => ({
+            id: event.id || cryptoRandomId(),
+            name: event.name.trim(),
+            date: event.date || "",
+            location: (event.location || "").trim(),
+            players: Array.isArray(event.players)
+              ? event.players
+                  .filter((p) => p && typeof p.name === "string")
+                  .map((p) => ({
+                    name: cleanName(p.name),
+                    nameKey: normalizeName(p.name),
+                    joinedAt: p.joinedAt || Date.now()
+                  }))
+              : []
+          }));
+
+        saveState();
+      }
+
+      function bindEvents() {
+        trainingForm.addEventListener("submit", onTrainingSubmit);
+        eventForm.addEventListener("submit", onEventCreate);
+        clearTrainingBtn.addEventListener("click", clearTraining);
+        unlockCoachBtn.addEventListener("click", unlockCoach);
+        coachPin.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") unlockCoach();
+        });
+
+        tabPlayer.addEventListener("click", () => setTab("player"));
+        tabCoach.addEventListener("click", () => setTab("coach"));
+
+        eventPlayerNameInput.addEventListener("blur", () => {
+          if (!eventPlayerNameInput.value && trainingNameInput.value) {
+            eventPlayerNameInput.value = trainingNameInput.value.trim();
+          }
+        });
+      }
+
+      function setTab(target) {
+        const playerActive = target === "player";
+        tabPlayer.classList.toggle("active", playerActive);
+        tabCoach.classList.toggle("active", !playerActive);
+        tabPlayer.setAttribute("aria-selected", String(playerActive));
+        tabCoach.setAttribute("aria-selected", String(!playerActive));
+        playerView.classList.toggle("active", playerActive);
+        coachView.classList.toggle("active", !playerActive);
+
+        if (!playerActive) {
+          renderCoachLockState();
+        }
+      }
+
+      function onTrainingSubmit(ev) {
+        ev.preventDefault();
+        const name = cleanName(trainingNameInput.value);
+        const position = trainingPositionInput.value;
+
+        if (!name) {
+          setNotice(trainingNotice, "Palun sisesta mängija nimi.", true);
+          return;
+        }
+
+        if (!POSITIONS.includes(position)) {
+          setNotice(trainingNotice, "Palun vali korrektne positsioon.", true);
+          return;
+        }
+
+        const key = normalizeName(name);
+        const existing = training.find((p) => p.nameKey === key);
+
+        if (existing) {
+          existing.position = position;
+          existing.name = name;
+          existing.createdAt = Date.now();
+          setNotice(trainingNotice, "Nimi oli juba olemas. Uuendasime positsiooni.", false);
+        } else {
+          training.push({
+            id: cryptoRandomId(),
+            name,
+            nameKey: key,
+            position,
+            createdAt: Date.now()
+          });
+          setNotice(trainingNotice, "Registreerimine õnnestus.", false);
+        }
+
+        if (!eventPlayerNameInput.value) {
+          eventPlayerNameInput.value = name;
+        }
+
+        trainingNameInput.value = "";
+        trainingPositionInput.value = "GK";
+        saveState();
+        renderAll();
+      }
+
+      function clearTraining() {
+        if (!coachUnlocked) {
+          setNotice(pinNotice, "Treeneri vaade on lukus.", true);
+          return;
+        }
+
+        const ok = window.confirm("Kas tühjendada kõik treeningu registreerimised?");
+        if (!ok) return;
+
+        training = [];
+        saveState();
+        setNotice(trainingNotice, "Treeningu nimekiri on tühjendatud.", false);
+        renderAll();
+      }
+
+      function onEventCreate(ev) {
+        ev.preventDefault();
+        if (!coachUnlocked) {
+          setNotice(pinNotice, "Ainult treener saab võistlusi hallata.", true);
+          return;
+        }
+
+        const name = eventNameInput.value.trim();
+        const date = eventDateInput.value;
+        const location = eventLocationInput.value.trim();
+
+        if (!name || !date || !location) {
+          setNotice(pinNotice, "Täida kõik väljad enne lisamist.", true);
+          return;
+        }
+
+        events.push({
+          id: cryptoRandomId(),
+          name,
+          date,
+          location,
+          players: []
+        });
+
+        eventNameInput.value = "";
+        eventDateInput.value = "";
+        eventLocationInput.value = "";
+        setNotice(pinNotice, "Võistlus lisatud.", false);
+        saveState();
+        renderAll();
+      }
+
+      function unlockCoach() {
+        const pin = coachPin.value.trim();
+        if (pin === COACH_PIN) {
+          coachUnlocked = true;
+          sessionStorage.setItem(COACH_UNLOCK_KEY, "true");
+          coachPin.value = "";
+          setNotice(pinNotice, "Treeneri vaade avatud.", false);
+          renderCoachLockState();
+          renderCoach();
+        } else {
+          setNotice(pinNotice, "Vale PIN-kood.", true);
+        }
+      }
+
+      function toggleEventRegistration(eventId, mode) {
+        const rawName = cleanName(eventPlayerNameInput.value || trainingNameInput.value);
+        if (!rawName) {
+          setNotice(eventNotice, "Sisesta nimi, et võistlusele registreerida.", true);
+          return;
+        }
+
+        const event = events.find((item) => item.id === eventId);
+        if (!event) return;
+
+        const nameKey = normalizeName(rawName);
+        const existingIdx = event.players.findIndex((player) => player.nameKey === nameKey);
+
+        if (mode === "register") {
+          if (existingIdx >= 0) {
+            setNotice(eventNotice, "Sa oled sellele võistlusele juba registreeritud.", true);
+            return;
+          }
+
+          event.players.push({
+            name: rawName,
+            nameKey,
+            joinedAt: Date.now()
+          });
+          setNotice(eventNotice, "Registreerimine võistlusele õnnestus.", false);
+        } else {
+          if (existingIdx < 0) {
+            setNotice(eventNotice, "Sinu nime sellel võistlusel ei leitud.", true);
+            return;
+          }
+
+          event.players.splice(existingIdx, 1);
+          setNotice(eventNotice, "Registreering tühistatud.", false);
+        }
+
+        saveState();
+        renderAll();
+      }
+
+      function removeEvent(eventId) {
+        if (!coachUnlocked) {
+          setNotice(pinNotice, "Ainult treener saab võistlusi eemaldada.", true);
+          return;
+        }
+
+        const event = events.find((item) => item.id === eventId);
+        if (!event) return;
+
+        const ok = window.confirm("Kas eemaldada võistlus: " + event.name + "?");
+        if (!ok) return;
+
+        events = events.filter((item) => item.id !== eventId);
+        saveState();
+        renderAll();
+      }
+
+      function renderAll() {
+        renderPlayerTrainingPreview();
+        renderPlayerEvents();
+        renderCoachLockState();
+        if (coachUnlocked) {
+          renderCoach();
+        }
+      }
+
+      function renderCoachLockState() {
+        coachLock.style.display = coachUnlocked ? "none" : "block";
+        coachContent.style.display = coachUnlocked ? "grid" : "none";
+      }
+
+      function renderPlayerTrainingPreview() {
+        const sorted = [...training].sort((a, b) => a.name.localeCompare(b.name, "et"));
+        const count = sorted.length;
+
+        if (!count) {
+          trainingPreview.innerHTML = "<p class=\"empty\">Treeningule pole veel keegi registreerunud.</p>";
+          return;
+        }
+
+        const listItems = sorted
+          .map((p) => "<li><strong>" + escapeHtml(p.name) + "</strong> - " + p.position + "</li>")
+          .join("");
+
+        trainingPreview.innerHTML =
+          "<span class=\"meta\">Registreeritud: " + count + "</span>" +
+          "<ol class=\"list\">" + listItems + "</ol>";
+      }
+
+      function renderPlayerEvents() {
+        if (!events.length) {
+          playerEvents.innerHTML = "<p class=\"empty\">Hetkel aktiivseid võistlusi ei ole.</p>";
+          return;
+        }
+
+        playerEvents.innerHTML = events
+          .slice()
+          .sort((a, b) => sortByDate(a.date, b.date))
+          .map((event) => {
+            const count = event.players.length;
+            return (
+              "<article class=\"event-card\">" +
+                "<div class=\"event-top\">" +
+                  "<div>" +
+                    "<h3 class=\"event-title\">" + escapeHtml(event.name) + "</h3>" +
+                    "<p class=\"event-sub\">" + formatDate(event.date) + " • " + escapeHtml(event.location) + "</p>" +
+                  "</div>" +
+                  "<span class=\"meta\">" + count + " mängijat</span>" +
+                "</div>" +
+                "<div class=\"event-actions\">" +
+                  "<button class=\"btn\" type=\"button\" data-action=\"register\" data-event-id=\"" + event.id + "\">Registreeri</button>" +
+                  "<button class=\"btn btn-muted\" type=\"button\" data-action=\"unregister\" data-event-id=\"" + event.id + "\">Tühista</button>" +
+                "</div>" +
+              "</article>"
+            );
+          })
+          .join("");
+
+        playerEvents.querySelectorAll("button[data-event-id]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const mode = button.getAttribute("data-action");
+            const eventId = button.getAttribute("data-event-id");
+            toggleEventRegistration(eventId, mode === "register" ? "register" : "unregister");
+          });
+        });
+      }
+
+      function renderCoach() {
+        const counts = {
+          GK: 0,
+          DEF: 0,
+          MID: 0,
+          FWD: 0
+        };
+
+        training.forEach((player) => {
+          if (counts[player.position] !== undefined) {
+            counts[player.position] += 1;
+          }
+        });
+
+        headcountEl.textContent = String(training.length);
+        const nonZeroPositions = Object.values(counts).filter((n) => n > 0).length;
+        positionTypesEl.textContent = String(nonZeroPositions);
+
+        positionBreakdownEl.innerHTML = POSITIONS
+          .map((position) => "<span class=\"chip\">" + position + ": " + counts[position] + "</span>")
+          .join("");
+
+        if (!training.length) {
+          squadListEl.innerHTML = "<p class=\"empty\">Treeningu nimekiri on tühi.</p>";
+        } else {
+          const squad = [...training]
+            .sort((a, b) => a.position.localeCompare(b.position) || a.name.localeCompare(b.name, "et"))
+            .map((player) => "<li><strong>" + escapeHtml(player.name) + "</strong> - " + player.position + "</li>")
+            .join("");
+          squadListEl.innerHTML = "<ol class=\"list\">" + squad + "</ol>";
+        }
+
+        if (!events.length) {
+          coachEvents.innerHTML = "<p class=\"empty\">Võistlusi pole veel lisatud.</p>";
+          return;
+        }
+
+        coachEvents.innerHTML = events
+          .slice()
+          .sort((a, b) => sortByDate(a.date, b.date))
+          .map((event) => {
+            const participants = event.players
+              .slice()
+              .sort((a, b) => a.name.localeCompare(b.name, "et"))
+              .map((player) => "<li>" + escapeHtml(player.name) + "</li>")
+              .join("");
+
+            return (
+              "<article class=\"event-card\">" +
+                "<div class=\"event-top\">" +
+                  "<div>" +
+                    "<h3 class=\"event-title\">" + escapeHtml(event.name) + "</h3>" +
+                    "<p class=\"event-sub\">" + formatDate(event.date) + " • " + escapeHtml(event.location) + "</p>" +
+                  "</div>" +
+                  "<button class=\"btn btn-danger\" type=\"button\" data-remove-event=\"" + event.id + "\" style=\"width:auto; padding-inline:0.7rem;\">Eemalda</button>" +
+                "</div>" +
+                "<p class=\"meta\" style=\"margin-top:0.45rem;\">Registreeritud: " + event.players.length + "</p>" +
+                (participants
+                  ? "<ol class=\"list\" style=\"margin-top:0.42rem;\">" + participants + "</ol>"
+                  : "<p class=\"empty\">Osalejaid veel pole.</p>") +
+              "</article>"
+            );
+          })
+          .join("");
+
+        coachEvents.querySelectorAll("button[data-remove-event]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const eventId = button.getAttribute("data-remove-event");
+            removeEvent(eventId);
+          });
+        });
+      }
+
+      function cleanName(value) {
+        return String(value || "").trim().replace(/\s+/g, " ");
+      }
+
+      function normalizeName(name) {
+        return cleanName(name).toLocaleLowerCase("et");
+      }
+
+      function setNotice(el, message, isError) {
+        el.textContent = message;
+        el.classList.toggle("error", !!isError);
+      }
+
+      function sortByDate(a, b) {
+        if (!a && !b) return 0;
+        if (!a) return 1;
+        if (!b) return -1;
+        return a.localeCompare(b);
+      }
+
+      function formatDate(input) {
+        if (!input) return "Kuupäev määramata";
+        const date = new Date(input + "T00:00:00");
+        if (Number.isNaN(date.getTime())) return input;
+        return date.toLocaleDateString("et-EE", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function cryptoRandomId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
+        }
+        return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2);
+      }
+    })();
+  </script>
+</body>
+</html>
